@@ -1,0 +1,44 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<OutputType>WinExe</OutputType>
+		<TargetFramework>net10.0-windows</TargetFramework>
+		<Nullable>enable</Nullable>
+		<UseWindowsForms>true</UseWindowsForms>
+		<ImplicitUsings>enable</ImplicitUsings>
+
+		<!--<JsonSerializerIsReflectionEnabledByDefault>true</JsonSerializerIsReflectionEnabledByDefault>-->
+		<!--裁剪允许COM-->
+		<BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+		
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'" />
+
+	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'" />
+	<PropertyGroup>
+		<NoWarn>$(NoWarn);WFO1000</NoWarn>
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+	</PropertyGroup>
+	
+	<ItemGroup>
+		<PackageReference Include="SharpDX.Direct2D1" Version="4.2.0" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\Core\RemotelyOS7.Core\RemotelyOS7.Core.csproj" />
+		<ProjectReference Include="..\Modules\RemotelyOS.Audio.Application\RemotelyOS.Audio.Application.csproj" />
+		<ProjectReference Include="..\Modules\RemotelyOS.Bash.Application\RemotelyOS.Bash.Application.csproj" />
+		<ProjectReference Include="..\Modules\RemotelyOS.Desktop.Application\RemotelyOS.Desktop.Application.csproj" />
+		<ProjectReference Include="..\Modules\RemotelyOS.File.Application\RemotelyOS.FileManagement.Application.csproj" />
+		<ProjectReference Include="..\Modules\RemotelyOS.ProcessManager.Application\RemotelyOS.ProcessManager.Application.csproj" />
+		<ProjectReference Include="..\Modules\RemotelyOS.Regedit.Application\RemotelyOS.Regedit.Application.csproj" />
+		<ProjectReference Include="..\Modules\RemotelyOS.Regedit.Core\RemotelyOS.Regedit.Core.csproj" />
+		<ProjectReference Include="..\Modules\RemotelyOS.ReverseProxy.Application\RemotelyOS.ReverseProxy.Application.csproj" />
+		<ProjectReference Include="..\Modules\RemotelyOS.ReverseProxy.Core\RemotelyOS.ReverseProxy.Core.csproj" />
+		<ProjectReference Include="..\RemotelyOS.Basic\RemotelyOS.Basic.csproj" />
+		<ProjectReference Include="..\RemotelyOS.Shared\RemotelyOS.Shared.csproj" />
+		<ProjectReference Include="..\RemotelyOS.Client.Core\RemotelyOS.Client.Core.csproj" />
+	</ItemGroup>
+
+</Project>

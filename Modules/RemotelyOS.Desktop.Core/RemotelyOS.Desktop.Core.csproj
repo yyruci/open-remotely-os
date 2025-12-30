@@ -1,0 +1,38 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="FFmpeg.AutoGen" Version="4.3.1" />
+    <PackageReference Include="NAudio" Version="2.2.1" />
+    <PackageReference Include="SharpDX" Version="4.2.0" />
+    <PackageReference Include="SharpDX.Direct3D11" Version="4.2.0" />
+    <PackageReference Include="SharpDX.DXGI" Version="4.2.0" />
+    <PackageReference Include="System.Drawing.Common" Version="8.0.6" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\RemotelyOS.Basic\RemotelyOS.Basic.csproj" />
+    <ProjectReference Include="..\..\RemotelyOS.Shared\RemotelyOS.Shared.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Embed native audio capture DLLs as resources (only if files exist) -->
+    <EmbeddedResource Include="Native\RemotelyOS.AudioCapture.Native.dll.x86" Condition="Exists('Native\RemotelyOS.AudioCapture.Native.dll.x86')">
+      <LogicalName>RemotelyOS.AudioCapture.Native.dll.x86</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Native\RemotelyOS.AudioCapture.Native.dll.arm64" Condition="Exists('Native\RemotelyOS.AudioCapture.Native.dll.arm64')">
+      <LogicalName>RemotelyOS.AudioCapture.Native.dll.arm64</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Native\" />
+  </ItemGroup>
+
+</Project>

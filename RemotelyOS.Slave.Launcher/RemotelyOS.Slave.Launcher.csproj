@@ -1,0 +1,75 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<OutputType>WinExe</OutputType>
+		<TargetFramework>net10.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+
+		<!--AOT不能开-->
+		<!--<PublishTrimmed>true</PublishTrimmed>-->
+		
+		
+		<!--<NativeLib>Static</NativeLib>-->
+
+
+
+
+		<!--没什么效果
+		<IlcGenerateCompleteTypeMetadata>false</IlcGenerateCompleteTypeMetadata>
+		<IlcOptimizationPreference>Size</IlcOptimizationPreference>
+		<IlcFoldIdenticalMethodBodies>true</IlcFoldIdenticalMethodBodies>
+		-->
+
+		<ApplicationManifest>app.manifest</ApplicationManifest>
+		<AssemblyName>RemotelyOS.Slave.Launcher</AssemblyName>
+
+		<!--<IlcDisableReflection>true</IlcDisableReflection>-->
+
+
+		<JsonSerializerIsReflectionEnabledByDefault>true</JsonSerializerIsReflectionEnabledByDefault>
+		<!--裁剪允许COM-->
+		<BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+
+	</PropertyGroup>
+	
+	<!--<PropertyGroup>
+		<PublishAot>true</PublishAot>
+		<EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+		<CustomResourceTypesSupport>true</CustomResourceTypesSupport>
+		<OptimizationPreference>Size</OptimizationPreference>
+		<InvariantGlobalization>true</InvariantGlobalization>
+		<StackTraceSupport>false</StackTraceSupport>
+		<EventSourceSupport>false</EventSourceSupport>
+		<UseSystemResourceKeys>true</UseSystemResourceKeys>
+	</PropertyGroup>
+	<ItemGroup>
+		<RdXmlFile Include="rd.xml" />
+	</ItemGroup>-->
+	
+	<ItemGroup>
+		<!--<PackageReference Include="WinFormsComInterop" Version="0.4.3" />-->
+		<!--<PackageReference Include="PublishAotCompressed" Version="1.0.3" />-->
+		<PackageReference Include="System.ServiceProcess.ServiceController" Version="10.0.0" />
+		<PackageReference Include="System.Text.Encoding.CodePages" Version="10.0.0" />
+		<PackageReference Include="TopShelf.ServiceInstaller" Version="4.3.0" />
+		<PackageReference Include="VC-LTL" Version="5.2.2" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\Modules\RemotelyOS.Audio.Service\RemotelyOS.Audio.Service.csproj" />
+		<ProjectReference Include="..\Modules\RemotelyOS.Bash.Service\RemotelyOS.Bash.Service.csproj" />
+		<ProjectReference Include="..\Modules\RemotelyOS.Desktop.Service\RemotelyOS.Desktop.Service.csproj" />
+		<ProjectReference Include="..\Modules\RemotelyOS.File.Service\RemotelyOS.FileManagement.Service.csproj" />
+		<ProjectReference Include="..\Modules\RemotelyOS.Regedit.Service\RemotelyOS.Regedit.Service.csproj" />
+		<ProjectReference Include="..\RemotelyOS.Basic\RemotelyOS.Basic.csproj" />
+		<ProjectReference Include="..\RemotelyOS.Client.Core\RemotelyOS.Client.Core.csproj" />
+		<ProjectReference Include="..\Modules\RemotelyOS.ProcessManager.Service\RemotelyOS.ProcessManager.Service.csproj" />
+		<ProjectReference Include="..\Modules\RemotelyOS.ReverseProxy.Service\RemotelyOS.ReverseProxy.Service.csproj" />
+		<ProjectReference Include="..\RemotelyOS.Shared\RemotelyOS.Shared.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Folder Include="Properties\PublishProfiles\" />
+	</ItemGroup>
+</Project>

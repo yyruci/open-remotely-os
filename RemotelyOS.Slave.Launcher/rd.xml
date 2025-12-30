@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Directives>
+	<Application>
+		<Assembly Name="RemotelyOS7.Core" Dynamic="Required All"/>
+		<Assembly Name="RemotelyOS7.TcpProvider" Dynamic="Required All"/>
+		<Assembly Name="RemotelyOS.Basic" Dynamic="Required All"/>
+		<Assembly Name="RemotelyOS.ProcessManager.Core" Dynamic="Required All"/>
+		<Assembly Name="RemotelyOS.ProcessManager.Service" Dynamic="Required All"/>
+		<Assembly Name="RemotelyOS.FileManagement.Core" Dynamic="Required All"/>
+		<Assembly Name="RemotelyOS.FileManagement.Service" Dynamic="Required All"/>
+		<Assembly Name="RemotelyOS.Audio.Core" Dynamic="Required All"/>
+		<Assembly Name="RemotelyOS.Audio.Service" Dynamic="Required All"/>
+		<Assembly Name="RemotelyOS.Bash.Core" Dynamic="Required All"/>
+		<Assembly Name="RemotelyOS.Bash.Service" Dynamic="Required All"/>
+		<Assembly Name="RemotelyOS.Desktop.Core" Dynamic="Required All"/>
+		<Assembly Name="RemotelyOS.Desktop.Service" Dynamic="Required All"/>
+		<Assembly Name="RemotelyOS.ReverseProxy.Core" Dynamic="Required All"/>
+		<Assembly Name="RemotelyOS.ReverseProxy.Service" Dynamic="Required All"/>
+		<Assembly Name="RemotelyOS.Keyboard.Service" Dynamic="Required All"/>
+		<Assembly Name="RemotelyOS.Keyboard.Core" Dynamic="Required All"/>
+		<Assembly Name="RemotelyOS.Clipboard.Service" Dynamic="Required All"/>
+		<Assembly Name="RemotelyOS.Clipboard.Core" Dynamic="Required All"/>
+		<Assembly Name="RemotelyOS.Client.Core" Dynamic="Required All"/>
+		<Assembly Name="RemotelyOS.Regedit.Core" Dynamic="Required All"/>
+		<Assembly Name="RemotelyOS.Regedit.Service" Dynamic="Required All"/>
+		
+		<!-- AOT 兼容性配置 -->
+		<Assembly Name="System.Collections.Concurrent">
+			<Type Name="System.Collections.Concurrent.ConcurrentQueue`1[[System.ValueTuple`2[[System.String, System.Private.CoreLib],[System.DateTime, System.Private.CoreLib]], System.Private.CoreLib]]" Dynamic="Required All" />
+		</Assembly>
+		<Assembly Name="System.Private.CoreLib">
+			<Type Name="System.ValueTuple`2[[System.String, System.Private.CoreLib],[System.DateTime, System.Private.CoreLib]]" Dynamic="Required All" />
+		</Assembly>
+		
+		<!--<Assembly Name="System.Collections, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+			<Type Name="System.Collections.Generic.List`1[[RemotelyOS.ProcessManager.Core.ProcessInformation, RemotelyOS.ProcessManager.Core]]" Dynamic="Required All" />
+		</Assembly>-->
+		<!--<Assembly Name="mscorlib" Dynamic="Required All"/>-->
+		<!--<Assembly Name="System.Diagnostics.Process" Dynamic="Required All"/>-->
+		<!--<Assembly Name="MemoryPack.Generator" Dynamic="Required All"/>-->
+		<!--<Assembly Name="MemoryPack.Core" Dynamic="Required All"/>-->
+		<!--<Assembly Name="RemotelyOS.Slave.Launcher" Dynamic="Required All"/>-->
+	</Application>
+</Directives>
