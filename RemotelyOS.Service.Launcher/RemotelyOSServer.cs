@@ -24,9 +24,6 @@ public class RemotelyOSServer : TcpServerProvider
         {
             if (context.Header.TryGetValue("User", out var acc) && context.Header.TryGetValue("Password", out var password) && context.Header.TryGetValue(nameof(Agent), out str) && Enum.TryParse<Agent>(str, out var agent))
             {
-                if (DateTime.Now > new DateTime(2026, 3, 1))
-                    return Task.FromResult(false);
-
                 var origin = agent == Agent.Client ? 1 : 2;
                 var user = _userService.GetCurrentUser(acc, password, origin);
                 if (user == null)
