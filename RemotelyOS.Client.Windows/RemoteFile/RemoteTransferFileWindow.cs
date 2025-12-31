@@ -3,7 +3,6 @@ using RemotelyOS.FileManagement.Core;
 using RemotelyOS.FileManagement.Core.Models;
 using RemotelyOS.Client.RemoteFile;
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -24,7 +23,7 @@ namespace RemotelyOS.Client
         private readonly RemoteFileController application;
 
         private ImageList _imgList = new ImageList();
-        private Hashtable _icoHash = new Hashtable();
+        private Dictionary<string, int> _icoHash = [];
         private FileIconUtil _iconUtil = new FileIconUtil();
         private FileStreamManagement _fileStreamManagement = new FileStreamManagement();
         private bool _initiativeClose;
@@ -107,7 +106,7 @@ namespace RemotelyOS.Client
                                 _icoHash.Add(file.FullName, _imgList.Images.Count - 1);
                             }
 
-                            var index = (int)_icoHash[file.FullName];
+                            var index = _icoHash[file.FullName];
 
                             return new FileViewItem(file, index);
                         }
@@ -121,23 +120,25 @@ namespace RemotelyOS.Client
         }
         private int IcoIndex(string extension, bool isFile)
         {
-            if (this._icoHash.ContainsKey(extension))
+            if (this._icoHash.TryGetValue(extension, out var cachedIndex))
             {
-                return (int)_icoHash[extension];
+                return cachedIndex;
             }
             else
             {
                 if (isFile)
                 {
                     _imgList.Images.Add(this._iconUtil.GetIcon(extension, false).ToBitmap());
-                    _icoHash.Add(extension, _imgList.Images.Count - 1);
-                    return (int)_icoHash[extension];
+                    var index = _imgList.Images.Count - 1;
+                    _icoHash.Add(extension, index);
+                    return index;
                 }
                 else
                 {
                     _imgList.Images.Add(_iconUtil.GetDirectoryIcon(false).ToBitmap());
-                    _icoHash.Add(extension, _imgList.Images.Count - 1);
-                    return (int)_icoHash[extension];
+                    var index = _imgList.Images.Count - 1;
+                    _icoHash.Add(extension, index);
+                    return index;
                 }
             }
         }
@@ -148,12 +149,6 @@ namespace RemotelyOS.Client
             {
                 MessageBox.Show("文件传输连接已断开!");
             }
-        }
-        protected override void OnClosed(EventArgs e)
-        {
-            _initiativeClose = true;
-            application.Connection.StopAsync();
-            base.OnClosed(e);
         }
 
         private void button1_Click(object sender, EventArgs e)
@@ -983,11 +978,13 @@ namespace RemotelyOS.Client
 
         protected override void OnFormClosed(FormClosedEventArgs e)
         {
+            _initiativeClose = true;
             foreach (TransferViewItem item in transferlistView.Items)
             {
                 item.Cancellation.Cancel();
             }
             _fileStreamManagement.Dispose();
+            application.Connection.StopAsync();
             base.OnFormClosed(e);
         }
 

@@ -810,10 +810,10 @@ namespace RemotelyOS.Client
             MessageBox.Show("设置完成");
         }
 
-        protected override void OnClosed(EventArgs e)
+        protected override void OnFormClosed(FormClosedEventArgs e)
         {
             Process.GetCurrentProcess().Kill();
-            base.OnClosed(e);
+            base.OnFormClosed(e);
         }
 
         /// <summary>

@@ -59,10 +59,10 @@ namespace RemotelyOS.Client
 
         }
 
-        protected override void OnClosing(CancelEventArgs e)
+        protected override void OnFormClosing(FormClosingEventArgs e)
         {
             CancellationTokenSource.Cancel();
-            base.OnClosing(e);
+            base.OnFormClosing(e);
         }
     }
 }

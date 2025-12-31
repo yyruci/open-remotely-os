@@ -45,7 +45,7 @@ namespace RemotelyOS.Client
                 len = len / 1024;
             }
 
-            string filesize = String.Format("{0:0.##} {1}", len, sizes[order]);
+            string filesize = $"{len:0.##} {sizes[order]}";
             return filesize;
         }
 

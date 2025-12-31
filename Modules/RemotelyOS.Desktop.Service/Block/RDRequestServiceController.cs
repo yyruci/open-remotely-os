@@ -319,7 +319,7 @@ namespace RemotelyOS.Desktop.Service.Block
         {
             try
             {
-                lock (this)
+                lock (_lock)
                 {
                     _jpgCompression?.Dispose();
                     _capturer?.Stop();

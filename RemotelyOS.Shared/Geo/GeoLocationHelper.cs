@@ -1,11 +1,5 @@
-﻿using System;
-using System.IO;
-using System.Net;
-using System.Runtime.Serialization;
-using System.Runtime.Serialization.Json;
-using System.Text;
+﻿using System.Runtime.Serialization;
 using System.Xml;
-using System.Xml.Linq;
 
 namespace RemotelyOS.Shared.Geo
 {
@@ -44,8 +38,14 @@ namespace RemotelyOS.Shared.Geo
         public static DateTime LastLocated { get; private set; }
         public static bool LocationCompleted { get; private set; }
 
+        private static readonly HttpClient _httpClient = new()
+        {
+            Timeout = TimeSpan.FromSeconds(5)
+        };
+
         static GeoLocationHelper()
         {
+            _httpClient.DefaultRequestHeaders.UserAgent.ParseAdd("Mozilla/5.0 (Windows NT 10.0; Win64; x64) Gecko/20100101 Firefox/120.0");
             LastLocated = new DateTime(1, 1, 1, 0, 0, 0, DateTimeKind.Utc);
             Initialize();
         }
@@ -112,26 +112,26 @@ namespace RemotelyOS.Shared.Geo
                 var geo = LocationHelper.GetGeoInformation();
                 GeoInfo = new GeoInformation
                 {
-                    Country = geo.data.country,
-                    City = geo.data.city,
-                    CountryCode = geo.data.zipcode,
-                    Isp = geo.data.isp,
-                    Lat = double.TryParse(geo.data.lat, out var lat) ? lat : 0,
-                    Lon = double.TryParse(geo.data.lng, out var lng) ? lng : 0,
-                    Ip = geo.ip,
-                    Region = geo.data.areacode,
-                    RegionName = geo.data.city,
+                    Country = geo?.data?.country ?? "Unknown",
+                    City = geo?.data?.city ?? "Unknown",
+                    CountryCode = geo?.data?.zipcode ?? "Unknown",
+                    Isp = geo?.data?.isp ?? "Unknown",
+                    Lat = double.TryParse(geo?.data?.lat, out var lat) ? lat : 0,
+                    Lon = double.TryParse(geo?.data?.lng, out var lng) ? lng : 0,
+                    Ip = geo?.ip ?? "Unknown",
+                    Region = geo?.data?.areacode ?? "Unknown",
+                    RegionName = geo?.data?.city ?? "Unknown",
                     Status = string.Empty,
                     As = string.Empty,
                     Org = string.Empty,
                     Zip = string.Empty,
-                    Timezone = geo.data.timezone,
+                    Timezone = geo?.data?.timezone ?? "Unknown",
 
                 };
                 LastLocated = DateTime.UtcNow;
                 LocationCompleted = true;
             }
-            catch (Exception e)
+            catch 
             {
                 TryLocateFallback();
             }
@@ -143,31 +143,23 @@ namespace RemotelyOS.Shared.Geo
 
             try
             {
-                HttpWebRequest request = (HttpWebRequest)WebRequest.Create("http://freegeoip.net/xml/");
-                request.UserAgent = "Mozilla/5.0 (Windows NT 6.3; rv:48.0) Gecko/20100101 Firefox/48.0";
-                request.Proxy = null;
-                request.Timeout = 5000;
+                using var request = new HttpRequestMessage(HttpMethod.Get, "http://freegeoip.net/xml/");
+                using var response = _httpClient.Send(request);
+                response.EnsureSuccessStatusCode();
+                
+                using var dataStream = response.Content.ReadAsStream();
+                using var reader = new StreamReader(dataStream);
+                string responseString = reader.ReadToEnd();
 
-                using (HttpWebResponse response = (HttpWebResponse)request.GetResponse())
-                {
-                    using (Stream dataStream = response.GetResponseStream())
-                    {
-                        using (StreamReader reader = new StreamReader(dataStream))
-                        {
-                            string responseString = reader.ReadToEnd();
+                XmlDocument doc = new XmlDocument();
+                doc.LoadXml(responseString);
 
-                            XmlDocument doc = new XmlDocument();
-                            doc.LoadXml(responseString);
-
-                            GeoInfo.Ip = doc.SelectSingleNode("Response//IP").InnerXml;
-                            GeoInfo.Country = doc.SelectSingleNode("Response//CountryName").InnerXml;
-                            GeoInfo.CountryCode = doc.SelectSingleNode("Response//CountryCode").InnerXml;
-                            GeoInfo.Region = doc.SelectSingleNode("Response//RegionName").InnerXml;
-                            GeoInfo.City = doc.SelectSingleNode("Response//City").InnerXml;
-                            GeoInfo.Timezone = doc.SelectSingleNode("Response//TimeZone").InnerXml;
-                        }
-                    }
-                }
+                GeoInfo.Ip = doc.SelectSingleNode("Response//IP")?.InnerXml ?? "Unknown";
+                GeoInfo.Country = doc.SelectSingleNode("Response//CountryName")?.InnerXml ?? "Unknown";
+                GeoInfo.CountryCode = doc.SelectSingleNode("Response//CountryCode")?.InnerXml ?? "Unknown";
+                GeoInfo.Region = doc.SelectSingleNode("Response//RegionName")?.InnerXml ?? "Unknown";
+                GeoInfo.City = doc.SelectSingleNode("Response//City")?.InnerXml ?? "Unknown";
+                GeoInfo.Timezone = doc.SelectSingleNode("Response//TimeZone")?.InnerXml ?? "Unknown";
 
                 LastLocated = DateTime.UtcNow;
                 LocationCompleted = true;
@@ -187,23 +179,15 @@ namespace RemotelyOS.Shared.Geo
 
             try
             {
-                HttpWebRequest request = (HttpWebRequest)WebRequest.Create("http://api.ipify.org/");
-                request.UserAgent = "Mozilla/5.0 (Windows NT 6.3; rv:48.0) Gecko/20100101 Firefox/48.0";
-                request.Proxy = null;
-                request.Timeout = 5000;
-
-                using (HttpWebResponse response = (HttpWebResponse)request.GetResponse())
-                {
-                    using (Stream dataStream = response.GetResponseStream())
-                    {
-                        using (StreamReader reader = new StreamReader(dataStream))
-                        {
-                            wanIp = reader.ReadToEnd();
-                        }
-                    }
-                }
+                using var request = new HttpRequestMessage(HttpMethod.Get, "http://api.ipify.org/");
+                using var response = _httpClient.Send(request);
+                response.EnsureSuccessStatusCode();
+                
+                using var dataStream = response.Content.ReadAsStream();
+                using var reader = new StreamReader(dataStream);
+                wanIp = reader.ReadToEnd();
             }
-            catch (Exception)
+            catch
             {
             }
 

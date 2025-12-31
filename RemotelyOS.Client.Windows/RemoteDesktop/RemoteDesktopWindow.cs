@@ -111,7 +111,7 @@ namespace RemotelyOS.Client
             base.WndProc(ref m);
         }
 
-        protected override void OnClosing(CancelEventArgs e)
+        protected override void OnFormClosing(FormClosingEventArgs e)
         {
             CancellationTokenSource.Cancel();
             if (_rdController is IRemotelyOSLife { } life)
@@ -121,7 +121,7 @@ namespace RemotelyOS.Client
             }
             _control.Dispose();
             this.Controls.Remove(_control);
-            base.OnClosing(e);
+            base.OnFormClosing(e);
         }
 
         private void UI(Action action)
