@@ -1,50 +1,30 @@
-﻿using Newtonsoft.Json;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Net;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Net.Http;
+using System.Text.Json;
 
 namespace RemotelyOS.Shared.Geo
 {
     public class LocationHelper
     {
-        //public static string GetIP()
-        //{
-        //    try
-        //    {
-        //        string strUrl = "https://qifu-api.baidubce.com/ip/local/geo/v1/district";//获得IP的网址
-        //        Uri uri = new Uri(strUrl);
-        //        WebRequest webreq = WebRequest.Create(uri);
-        //        Stream s = webreq.GetResponse().GetResponseStream();
-        //        StreamReader sr = new StreamReader(s, Encoding.Default);
-        //        var response = JsonConvert.DeserializeObject<Response>(sr.ReadToEnd());
-        //        if (response.success)
-        //            return response.data;
-        //    }
-        //    catch (Exception ex) { }
+        private static readonly HttpClient _httpClient = new()
+        {
+            Timeout = TimeSpan.FromSeconds(10)
+        };
 
-
-        //    return "未获取";
-        //}
-
-        public static Response GetGeoInformation()
+        public static Response? GetGeoInformation()
         {
             try
             {
-                string strUrl = "https://qifu-api.baidubce.com/ip/local/geo/v1/district";//获得IP的网址
-                Uri uri = new Uri(strUrl);
-                WebRequest webreq = WebRequest.Create(uri);
-                Stream s = webreq.GetResponse().GetResponseStream();
-                StreamReader sr = new StreamReader(s, Encoding.Default);
-                var str = sr.ReadToEnd();
-                var response = JsonConvert.DeserializeObject<Response>(str);
-                if (response.code == "Success")
+                const string strUrl = "https://qifu-api.baidubce.com/ip/local/geo/v1/district";
+                using var request = new HttpRequestMessage(HttpMethod.Get, strUrl);
+                using var httpResponse = _httpClient.Send(request);
+                httpResponse.EnsureSuccessStatusCode();
+                
+                using var stream = httpResponse.Content.ReadAsStream();
+                var response = JsonSerializer.Deserialize<Response>(stream);
+                if (response?.code == "Success")
                     return response;
             }
-            catch (Exception ex) { }
-
+            catch { }
 
             return null;
         }

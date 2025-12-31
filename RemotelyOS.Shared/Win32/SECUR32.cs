@@ -2,8 +2,6 @@
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
 using Microsoft.Win32.SafeHandles;
-using System.Runtime.ConstrainedExecution;
-using RemotelyOS.Shared.Win32;
 using RemotelyOS.Shared.Win32;
 
 public static class SECUR32
@@ -317,7 +315,6 @@ public static class SECUR32
     }
 
     [DllImport("secur32.dll", SetLastError = true)]
-    [ReliabilityContract(Consistency.WillNotCorruptState, Cer.Success)]
     [ResourceExposure(ResourceScope.None)]
     internal static extern int LsaDeregisterLogonProcess(IntPtr handle);
 

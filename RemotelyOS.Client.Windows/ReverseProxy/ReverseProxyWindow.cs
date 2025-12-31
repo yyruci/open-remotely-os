@@ -125,7 +125,7 @@ namespace RemotelyOS.Client
 
         private void nudServerPort_ValueChanged(object sender, EventArgs e)
         {
-            lblProxyInfo.Text = string.Format("Connect to this SOCKS5 Proxy: 127.0.0.1:{0} (no user/pass)", nudServerPort.Value);
+            lblProxyInfo.Text = $"Connect to this SOCKS5 Proxy: 127.0.0.1:{nudServerPort.Value} (no user/pass)";
         }
 
         private void LvConnections_RetrieveVirtualItem(object sender, RetrieveVirtualItemEventArgs e)
@@ -138,7 +138,7 @@ namespace RemotelyOS.Client
 
                     e.Item = new ListViewItem(new string[]
                     {
-                        (connection.HostName.Length > 0 && connection.HostName != connection.TargetServer) ? string.Format("{0}  ({1})", connection.HostName, connection.TargetServer) : connection.TargetServer,
+                        (connection.HostName.Length > 0 && connection.HostName != connection.TargetServer) ? $"{connection.HostName}  ({connection.TargetServer})" : connection.TargetServer,
                         connection.TargetPort.ToString(),
                         StringHelper.GetHumanReadableFileSize(connection.LengthReceived),
                         StringHelper.GetHumanReadableFileSize(connection.LengthSent),

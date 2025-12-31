@@ -122,7 +122,8 @@ namespace RemotelyOS.Client.Simple.UserControls
                 //绘制进度条
                 var g = e.Graphics;
                 var progressRect = new Rectangle(rect.X + 1, rect.Y + 3, rect.Width - 2, rect.Height - 5);
-                g.DrawRectangle(new Pen(new SolidBrush(Color.Blue), 1), progressRect);
+                using var borderPen = new Pen(Color.Blue, 1);
+                g.DrawRectangle(borderPen, progressRect);
 
                 //绘制进度
                 var progressMaxWidth = progressRect.Width - 1;
@@ -130,16 +131,18 @@ namespace RemotelyOS.Client.Simple.UserControls
                 float.TryParse(item.Text, out float fValue);
                 var percent = fValue * unit * 100;
                 if (percent >= progressMaxWidth) percent = progressMaxWidth;
-                g.FillRectangle(new SolidBrush(Color.Blue), new RectangleF(progressRect.X + 1, progressRect.Y + 1, float.Parse(percent.ToString()), progressRect.Height - 1));
+                using var fillBrush = new SolidBrush(Color.Blue);
+                g.FillRectangle(fillBrush, new RectangleF(progressRect.X + 1, progressRect.Y + 1, (float)percent, progressRect.Height - 1));
 
                 //绘制进度百分比
                 percent = fValue;
-                var percentText = string.Format("{0}% ...", Math.Round(percent, 2));
+                var percentText = $"{Math.Round(percent, 2)}% ...";
                 if (fValue >= _progressMaximun) percentText = "已完成";
                 var size = TextRenderer.MeasureText(percentText.ToString(), Font);
                 var x = rect.X + (progressRect.Width - size.Width) / 2.0;
                 var y = rect.Y + (progressRect.Height - size.Height) / 2.0 + 3;
-                g.DrawString(percentText, Font, new SolidBrush(Color.Black), float.Parse(x.ToString()), float.Parse(y.ToString()));
+                using var textBrush = new SolidBrush(Color.Black);
+                g.DrawString(percentText, Font, textBrush, (float)x, (float)y);
             }
             else
             {

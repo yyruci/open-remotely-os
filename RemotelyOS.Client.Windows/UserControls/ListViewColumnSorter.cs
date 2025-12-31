@@ -41,13 +41,12 @@ namespace RemotelyOS.Client.Simple.UserControls
         /// <param name="x">要比较的第一个对象</param>
         /// <param name="y">要比较的第二个对象</param>
         /// <returns>比较的结果.如果相等返回0，如果x大于y返回1，如果x小于y返回-1</returns>
-        public int Compare(object x, object y)
+        public int Compare(object? x, object? y)
         {
+            if (x is not ListViewItem listviewX || y is not ListViewItem listviewY)
+                return 0;
+            
             int compareResult;
-            ListViewItem listviewX, listviewY;
-            // 将比较对象转换为ListViewItem对象
-            listviewX = (ListViewItem)x;
-            listviewY = (ListViewItem)y;
             string xText = listviewX.SubItems[SortColumn].Text;
             string yText = listviewY.SubItems[SortColumn].Text;
             int xInt, yInt;

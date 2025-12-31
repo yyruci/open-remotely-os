@@ -1,7 +1,5 @@
-﻿using Newtonsoft.Json;
-using Newtonsoft.Json.Linq;
-using RemotelyOS7.Core;
-using System.Collections.Generic;
+﻿using RemotelyOS7.Core;
+using System.Text.Json;
 
 namespace RemotelyOS.Service.Launcher.Authorization;
 
@@ -13,7 +11,7 @@ public class UserService
         var f = $"./{file}";
         if (File.Exists(f))
         {
-            Users = JsonConvert.DeserializeObject<List<User>>(File.ReadAllText(f))!;
+            Users = JsonSerializer.Deserialize<List<User>>(File.ReadAllText(f))!;
             foreach (var user in Users)
             {
                 Console.WriteLine(user);
@@ -57,7 +55,7 @@ public class UserService
             var f = $"./{file}";
             try
             {
-                Users = JsonConvert.DeserializeObject<List<User>>(File.ReadAllText(f))!;
+                Users = JsonSerializer.Deserialize<List<User>>(File.ReadAllText(f))!;
                 foreach (var user in Users)
                 {
                     Console.WriteLine(user);

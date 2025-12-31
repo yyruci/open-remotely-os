@@ -58,12 +58,12 @@ namespace RemotelyOS.Regedit.Core
 
                 //Try to find available names
                 int i = 1;
-                string testName = String.Format("New Key #{0}", i);
+                string testName = $"New Key #{i}";
 
                 while (parent.ContainsSubKey(testName))
                 {
                     i++;
-                    testName = String.Format("New Key #{0}", i);
+                    testName = $"New Key #{i}";
                 }
                 name = testName;
 
@@ -215,12 +215,12 @@ namespace RemotelyOS.Regedit.Core
 
                 //Try to find available names
                 int i = 1;
-                string testName = String.Format("New Value #{0}", i);
+                string testName = $"New Value #{i}";
 
                 while (key.ContainsValue(testName))
                 {
                     i++;
-                    testName = String.Format("New Value #{0}", i);
+                    testName = $"New Value #{i}";
                 }
                 name = testName;
 

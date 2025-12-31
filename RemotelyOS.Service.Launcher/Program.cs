@@ -1,17 +1,10 @@
 ﻿// See https://aka.ms/new-console-template for more information
 
 using Microsoft.AspNetCore.Builder;
-using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.FileProviders;
-using Newtonsoft.Json;
-using RemotelyOS.Basic;
-using RemotelyOS.Basic.Enums;
-using RemotelyOS.Client.Core;
 using RemotelyOS.Service.Launcher;
-using RemotelyOS.Service.Launcher.Authorization;
-using RemotelyOS.Service.Launcher.Controller;
 using RemotelyOS7.Core;
-using RemotelyOS7.Core.Enums;
+using System.Text.Json;
 
 ThreadPool.GetMinThreads(out var workerThreads, out var completionPortThreads);
 ThreadPool.SetMinThreads(50, 50);
@@ -60,7 +53,7 @@ app.MapGet("api/getOnlineChannel", () =>
         });
     }
 
-    return JsonConvert.SerializeObject(list);
+    return JsonSerializer.Serialize(list);
 });
 
 app.Run("http://0.0.0.0:5222");

@@ -1,5 +1,4 @@
-﻿using Newtonsoft.Json;
-using RemotelyOS.Audio.Application;
+﻿using RemotelyOS.Audio.Application;
 using RemotelyOS.Bash.Application;
 using RemotelyOS.Basic;
 using RemotelyOS.Basic.Enums;
@@ -26,6 +25,7 @@ using System.Drawing;
 using System.IO.Pipes;
 using System.Linq;
 using System.Text;
+using System.Text.Json;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using static RemotelyOS.Shared.Geo.LocationHelper;
@@ -69,13 +69,13 @@ namespace RemotelyOS.Client
             var path = SystemSetting.SettingPath;
             if (File.Exists(path))
             {
-                if (JsonConvert.DeserializeObject<SystemSetting>(File.ReadAllText(path)) is { } setting)
+                if (JsonSerializer.Deserialize<SystemSetting>(File.ReadAllText(path)) is { } setting)
                     systemSetting = setting;
             }
             path = ScreenWallSettingPath;
             if (File.Exists(path))
             {
-                if (JsonConvert.DeserializeObject<Dictionary<string, bool>>(File.ReadAllText(path)) is { } setting)
+                if (JsonSerializer.Deserialize<Dictionary<string, bool>>(File.ReadAllText(path)) is { } setting)
                     _openScreenViewList = setting;
             }
 
@@ -768,7 +768,7 @@ namespace RemotelyOS.Client
         private void SetScreenStatus(string machineCode, bool status)
         {
             _openScreenViewList[machineCode] = status;
-            var json = JsonConvert.SerializeObject(_openScreenViewList);
+            var json = JsonSerializer.Serialize(_openScreenViewList);
             File.WriteAllText(ScreenWallSettingPath, json);
         }
         private void 打开关闭屏幕墙ToolStripMenuItem_Click(object sender, EventArgs e)
@@ -810,10 +810,10 @@ namespace RemotelyOS.Client
             MessageBox.Show("设置完成");
         }
 
-        protected override void OnClosed(EventArgs e)
+        protected override void OnFormClosed(FormClosedEventArgs e)
         {
             Process.GetCurrentProcess().Kill();
-            base.OnClosed(e);
+            base.OnFormClosed(e);
         }
 
         /// <summary>
