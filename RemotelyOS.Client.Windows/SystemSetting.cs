@@ -1,9 +1,9 @@
-﻿using Newtonsoft.Json;
-using RemotelyOS7.Core;
+﻿using RemotelyOS7.Core;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Text.Json;
 using System.Threading.Tasks;
 
 namespace RemotelyOS.Client
@@ -43,7 +43,7 @@ namespace RemotelyOS.Client
         {
             if (!Directory.Exists("./Settings/"))
                 Directory.CreateDirectory("./Settings/");
-            File.WriteAllText(SystemSetting.SettingPath, JsonConvert.SerializeObject(this));
+            File.WriteAllText(SettingPath, JsonSerializer.Serialize(this));
             return true;
         }
     }

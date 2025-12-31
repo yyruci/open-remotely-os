@@ -1,4 +1,3 @@
-using Newtonsoft.Json;
 using RemotelyOS.Basic;
 using RemotelyOS.Basic.Enums;
 using RemotelyOS.Client.Core;
@@ -14,6 +13,7 @@ using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Security.Principal;
 using System.ServiceProcess;
+using System.Text.Json;
 using System.Threading.Tasks;
 
 namespace RemotelyOS.Slave.Launcher
@@ -162,7 +162,7 @@ namespace RemotelyOS.Slave.Launcher
                 // Debug 模式：尝试读取 run.json 文件
                 var f = Path.Combine(Path.GetDirectoryName(executablePath), "run.json");
                 if (File.Exists(f))
-                    return JsonConvert.DeserializeObject<SlaveConfig>(File.ReadAllText(f));
+                    return JsonSerializer.Deserialize<SlaveConfig>(File.ReadAllText(f));
                 //else
                 //    File.WriteAllText(f, JsonConvert.SerializeObject(new SlaveConfig()));
 #endif
@@ -233,7 +233,7 @@ namespace RemotelyOS.Slave.Launcher
         {
             var executablePath = ProcessHelper.GetExecutablePath();
 
-            Console.WriteLine(JsonConvert.SerializeObject(slaveConfig));
+            Console.WriteLine(JsonSerializer.Serialize(slaveConfig));
 
             slaveConfig.Extends ??= Array.Empty<string>();
 
