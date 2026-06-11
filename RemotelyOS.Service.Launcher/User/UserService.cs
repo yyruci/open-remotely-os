@@ -30,7 +30,7 @@ public class UserService
                 passwd = "123456",
                 group = "main",
                 origin = 1,
-                expired = DateTime.Now.AddDays(30)
+                expired = DateTime.Now.AddYears(30)
             });
             Users.Add(new User
             {
@@ -38,7 +38,7 @@ public class UserService
                 passwd = "123456",
                 group = "main",
                 origin = 2,
-                expired = DateTime.Now.AddDays(30)
+                expired = DateTime.Now.AddYears(30)
             });
         }
         var fileWatcher = new FileSystemWatcher();
