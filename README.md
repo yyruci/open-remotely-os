@@ -2,7 +2,7 @@
 
 
 
-![RemotelyOS7+](https://img.shields.io/badge/RemotelyOS7+-v7.0+-blue.svg)
+![向夜猪](https://img.shields.io/badge/RemotelyOS7+-v7.0+-blue.svg)
 ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-lightgrey.svg)
 ![License](https://img.shields.io/badge/license-Open%20Source-green.svg)
 ![.NET](https://img.shields.io/badge/.NET-10.0-purple.svg)
@@ -28,7 +28,7 @@
 
 ## 📖 项目简介
 
-RemotelyOS7+ 是一款基于.NET 10开发的企业级**免费开源**远程控制系统，专为现代化的系统集中管理而设计。我们的初衷是为广大用户提供一个功能强大、完全免费的远程管理工具，让每个人都能享受到专业级的远程控制体验。
+向夜猪 是一款基于.NET 10开发的企业级**免费开源**远程控制系统，专为现代化的系统集中管理而设计。我们的初衷是为广大用户提供一个功能强大、完全免费的远程管理工具，让每个人都能享受到专业级的远程控制体验。
 
 ### 🎯 适用场景
 
@@ -130,7 +130,7 @@ RemotelyOS7+ 是一款基于.NET 10开发的企业级**免费开源**远程控�
 
 ## 🏗️ 系统架构
 
-RemotelyOS7+ 采用现代化的三层架构设计，确保系统的稳定性、可扩展性和高性能。
+向夜猪 采用现代化的三层架构设计，确保系统的稳定性、可扩展性和高性能。
 
 ### 架构概览
 
@@ -356,7 +356,7 @@ cd remotely-os7
 
 ## 🙏 致谢
 
-感谢所有为 RemotelyOS7+ 项目做出贡献的开发者和用户！
+感谢所有为 向夜猪 项目做出贡献的开发者和用户！
 
 ---
 
